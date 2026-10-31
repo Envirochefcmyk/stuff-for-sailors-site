@@ -18,6 +18,20 @@
   .tag-yes{color:var(--teal-dark);} .tag-no{color:#a3291c;}
   .tick-row{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;margin:6px 0 4px;}
   .tick-row input{margin-top:4px;accent-color:var(--teal-dark);flex:0 0 auto;width:auto;}
+  .src-group{border:1px solid var(--line);border-radius:12px;background:var(--white);margin-bottom:12px;overflow:hidden;}
+  .src-group summary{cursor:pointer;padding:16px 20px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;
+    display:flex;align-items:center;gap:10px;list-style:none;color:var(--ink);}
+  .src-group summary::-webkit-details-marker{display:none;}
+  .src-group summary .count{font-family:'Inter',sans-serif;font-weight:500;font-size:.78rem;color:var(--steel);
+    background:var(--teal-pale);border-radius:999px;padding:2px 10px;}
+  .src-group summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--steel);
+    border-bottom:2px solid var(--steel);transform:rotate(45deg);transition:transform .15s;}
+  .src-group[open] summary::after{transform:rotate(-135deg);}
+  .src-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:2px 20px 14px;margin:0;list-style:none;}
+  .src-list li{padding:11px 0;border-top:1px solid var(--line);}
+  .src-list a{font-weight:600;color:var(--teal-dark);}
+  .src-list span{display:block;font-size:.84rem;color:var(--steel);line-height:1.4;margin-top:2px;}
+  @media(max-width:760px){.src-list{grid-template-columns:1fr;}}
   @media(max-width:900px){.steps-4{grid-template-columns:1fr 1fr;}.can-cant{grid-template-columns:1fr;}}
   @media(max-width:520px){.steps-4{grid-template-columns:1fr;}}
 </style>
@@ -49,7 +63,7 @@
     <h1 style="font-size:clamp(2rem,3.6vw,2.8rem);">Got a model you want printed? Send the link.</h1>
     <p class="lede">There are thousands of good designs online and not everyone has a printer. Send us the
     model and its license, and we'll print it in a material that suits where it will live — including marine-grade
-    options for boats and vehicles.</p>
+    options for boats and vehicles. No file yet? <a href="#find-models" style="font-weight:600;">See where to find models.</a></p>
   </div>
 </section>
 
@@ -92,6 +106,85 @@
       </div>
     </div>
     <p class="small" style="margin-top:18px;max-width:760px;">Not sure what license a model has? Send it anyway and we'll look. Many designers say yes when asked, and if you'd like, we'll contact them for you.</p>
+  </div>
+</section>
+
+<section class="section" id="find-models" style="padding:56px 0 20px;">
+  <div class="container" style="max-width:900px;">
+    <div class="section-head" style="margin-bottom:22px;">
+      <span class="eyebrow">Where to Find Models</span>
+      <h2 style="font-size:1.6rem;">Don't have a file yet? Start here.</h2>
+      <p class="lede" style="font-size:1rem;">These sites host printable models, and a few are tools for making your own. Find something you like, check its license, and send us the link.</p>
+    </div>
+
+    <div class="callout caution" style="margin-bottom:22px;">
+      <p style="margin:0;"><strong>A listing here isn't a license.</strong> Every model carries its own terms. Many are personal use only, and paid or rendering-focused marketplaces often write their licenses for digital use, so check whether printing physical copies for someone else is covered. Many of these sites let you filter by license. Choose one that allows commercial use.</p>
+    </div>
+
+    <details class="src-group" open>
+      <summary>Model libraries &amp; marketplaces <span class="count">25</span></summary>
+      <ul class="src-list">
+        <li><a href="https://www.thingiverse.com" target="_blank" rel="noopener">Thingiverse</a><span>Large open community repository. Massive archive of hobby prints and remixes. Quality varies.</span></li>
+        <li><a href="https://www.printables.com" target="_blank" rel="noopener">Printables</a><span>Prusa-backed platform. Well moderated, strong for functional and practical prints.</span></li>
+        <li><a href="https://www.makerworld.com" target="_blank" rel="noopener">MakerWorld</a><span>Bambu Lab ecosystem site. Many tested and hardware-focused models.</span></li>
+        <li><a href="https://cults3d.com" target="_blank" rel="noopener">Cults3D</a><span>Free and paid models. Popular for art, cosplay, and specialty prints.</span></li>
+        <li><a href="https://www.myminifactory.com" target="_blank" rel="noopener">MyMiniFactory</a><span>Curated marketplace. Higher average quality, strong for miniatures.</span></li>
+        <li><a href="https://pinshape.com" target="_blank" rel="noopener">Pinshape</a><span>Mixed free and paid repository. Smaller but active.</span></li>
+        <li><a href="https://repables.com" target="_blank" rel="noopener">Repables</a><span>Open-source focused STL sharing platform.</span></li>
+        <li><a href="https://youmagine.com" target="_blank" rel="noopener">YouMagine</a><span>Ultimaker-origin community platform. Mostly open designs.</span></li>
+        <li><a href="https://grabcad.com" target="_blank" rel="noopener">GrabCAD</a><span>Engineering-focused CAD repository. Excellent for mechanical models to convert to STL.</span></li>
+        <li><a href="https://sketchfab.com" target="_blank" rel="noopener">Sketchfab</a><span>3D model hosting platform. Some downloadable printable models.</span></li>
+        <li><a href="https://www.cgtrader.com" target="_blank" rel="noopener">CGTrader</a><span>Professional 3D marketplace. Many rendering models, some printable.</span></li>
+        <li><a href="https://www.turbosquid.com" target="_blank" rel="noopener">TurboSquid</a><span>High-end commercial 3D assets. Mostly rendering-focused.</span></li>
+        <li><a href="https://free3d.com" target="_blank" rel="noopener">Free3D</a><span>Free and paid 3D models. Mixed print compatibility.</span></li>
+        <li><a href="https://www.3dexport.com" target="_blank" rel="noopener">3DExport</a><span>Digital 3D asset marketplace with some printable files.</span></li>
+        <li><a href="https://open3dmodel.com" target="_blank" rel="noopener">Open3DModel</a><span>Small STL hosting platform.</span></li>
+        <li><a href="https://www.3dcadbrowser.com" target="_blank" rel="noopener">3DCadBrowser</a><span>Free downloadable CAD and STL files.</span></li>
+        <li><a href="https://archive3d.net" target="_blank" rel="noopener">Archive3D</a><span>Architectural and interior 3D assets.</span></li>
+        <li><a href="https://www.3dcontentcentral.com" target="_blank" rel="noopener">3DContentCentral</a><span>Industrial CAD component library. Useful for hardware modeling.</span></li>
+        <li><a href="https://tf3dm.com" target="_blank" rel="noopener">TF3DM</a><span>Free model repository. Mixed quality.</span></li>
+        <li><a href="https://www.treatstock.com/3d-printable-models" target="_blank" rel="noopener">Treatstock Printable Models</a><span>Marketplace connected to print-on-demand services.</span></li>
+        <li><a href="https://www.3dshook.com" target="_blank" rel="noopener">3DShook</a><span>Subscription-based curated STL library.</span></li>
+        <li><a href="https://www.shapetizer.com" target="_blank" rel="noopener">Shapetizer</a><span>Marketplace primarily serving Asian creators.</span></li>
+        <li><a href="https://gumroad.com" target="_blank" rel="noopener">Gumroad</a><span>Creator storefront platform. Many independent STL designers sell here.</span></li>
+        <li><a href="https://www.threeding.com" target="_blank" rel="noopener">Threeding</a><span>Marketplace for printable and digital 3D models.</span></li>
+        <li><a href="https://www.makersmakingchange.com" target="_blank" rel="noopener">Makers Making Change</a><span>Open-source assistive device designs. Focused on adaptive tools and accessibility.</span></li>
+      </ul>
+    </details>
+    <details class="src-group">
+      <summary>Search engines &amp; aggregators <span class="count">4</span></summary>
+      <ul class="src-list">
+        <li><a href="https://www.yeggi.com" target="_blank" rel="noopener">Yeggi</a><span>Search engine indexing models across multiple STL sites.</span></li>
+        <li><a href="https://www.stlfinder.com" target="_blank" rel="noopener">STLFinder</a><span>Aggregated printable file search.</span></li>
+        <li><a href="https://thangs.com" target="_blank" rel="noopener">Thangs</a><span>Geometry-based 3D search engine. Finds similar shapes and related designs.</span></li>
+        <li><a href="https://www.yobi3d.com" target="_blank" rel="noopener">Yobi3D</a><span>Search engine indexing multiple model repositories.</span></li>
+      </ul>
+    </details>
+    <details class="src-group">
+      <summary>Educational &amp; specialized libraries <span class="count">8</span></summary>
+      <ul class="src-list">
+        <li><a href="https://nasa3d.arc.nasa.gov" target="_blank" rel="noopener">NASA 3D Resources</a><span>Official NASA engineering and educational 3D models.</span></li>
+        <li><a href="https://3dprint.nih.gov" target="_blank" rel="noopener">NIH 3D Print Exchange</a><span>Medical and anatomical models for training and education.</span></li>
+        <li><a href="https://digilab.dremel.com/resources/lesson-plans" target="_blank" rel="noopener">Dremel DigiLab</a><span>Educational models and classroom resources.</span></li>
+        <li><a href="https://library.zortrax.com" target="_blank" rel="noopener">Zortrax Library</a><span>Printer-specific model library.</span></li>
+        <li><a href="https://3d-gallery.xyzprinting.com" target="_blank" rel="noopener">XYZPrinting Gallery</a><span>Brand-based model repository.</span></li>
+        <li><a href="https://openbuilds.com" target="_blank" rel="noopener">OpenBuilds</a><span>CNC and motion-system focused community. Strong mechanical builds.</span></li>
+        <li><a href="https://b2b.partcommunity.com/community" target="_blank" rel="noopener">PARTcloud</a><span>Industrial CAD component search database.</span></li>
+        <li><a href="http://www.rinkak-services.com/en" target="_blank" rel="noopener">Rinkak</a><span>Japanese 3D printing marketplace and service.</span></li>
+      </ul>
+    </details>
+    <details class="src-group">
+      <summary>CAD &amp; design tools <span class="count">7</span></summary>
+      <ul class="src-list">
+        <li><a href="https://www.onshape.com" target="_blank" rel="noopener">Onshape</a><span>Cloud-based parametric CAD platform with assemblies and version control.</span></li>
+        <li><a href="https://www.freecad.org" target="_blank" rel="noopener">FreeCAD</a><span>Open-source parametric CAD software for mechanical modeling.</span></li>
+        <li><a href="https://openscad.org" target="_blank" rel="noopener">OpenSCAD</a><span>Script-based CAD tool for parametric and repeatable designs.</span></li>
+        <li><a href="https://www.tinkercad.com" target="_blank" rel="noopener">Tinkercad</a><span>Browser-based beginner CAD tool. Good for simple custom parts.</span></li>
+        <li><a href="https://3dwarehouse.sketchup.com" target="_blank" rel="noopener">SketchUp 3D Warehouse</a><span>Large SketchUp model library. Many require conversion for printing.</span></li>
+        <li><a href="http://3dp.rocks/lithophane" target="_blank" rel="noopener">Lithophane Generator</a><span>Online tool to generate printable lithophanes from images.</span></li>
+        <li><a href="http://www.cookiecaster.com" target="_blank" rel="noopener">Cookie Caster</a><span>Custom cookie cutter generator for 3D printing.</span></li>
+      </ul>
+    </details>
   </div>
 </section>
 
@@ -153,7 +246,7 @@
           <div class="field"><label>Permission or license details (optional)</label>
             <textarea name="license_details" placeholder="e.g. a line from the license, or the designer's reply if you asked permission"></textarea></div>
         </div>
-        <p class="form-note">If the model is a file rather than a web page, send the form and then email the file to sailoratlarge@stuffforsailors.com.</p>
+        <p class="form-note">Need a model first? <a href="#find-models">Where to find models.</a> If the model is a file rather than a web page, send the form and then email the file to sailoratlarge@stuffforsailors.com.</p>
       </fieldset>
 
       <fieldset>
@@ -224,6 +317,7 @@
         <a href="about.html">About</a>
         <a href="order.html">Custom Order</a>
         <a href="print-your-file.html">Print Your File</a>
+        <a href="lithophanes.html">Lithophanes</a>
       </div>
       <div>
         <h4>Order Forms</h4>
