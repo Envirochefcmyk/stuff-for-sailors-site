@@ -328,3 +328,37 @@ legend{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;padding:0
   .redesign-trio{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;}
   .redesign-body{grid-template-columns:1fr;gap:24px;}
 }
+
+/* ---- Lit / unlit lithophane swap ---- */
+.lit-swap{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:12px;background:#111;cursor:pointer;margin:0;padding:0;border:0;width:100%;}
+.lit-swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.lit-swap .lit{opacity:0;animation:litfade 8s ease-in-out infinite;}
+.lit-swap:hover .lit,.lit-swap:focus-visible .lit,.lit-swap.on .lit{animation:none;opacity:1;transition:opacity .5s;}
+.lit-swap .lit-tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font:600 .72rem/1 'Poppins',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;}
+.lit-swap .lit-tag::after{content:"Unlit";}
+.lit-swap:hover .lit-tag::after,.lit-swap.on .lit-tag::after{content:"Lit from behind";}
+@keyframes litfade{0%,18%{opacity:0}38%,68%{opacity:1}88%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lit-swap .lit{animation:none;}}
+
+/* ---- Home: three ways to work with us ---- */
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.offer-card{display:flex;flex-direction:column;background:var(--white,#fff);border:1px solid var(--line,#e3e8ea);border-radius:var(--radius);overflow:hidden;}
+.offer-card .offer-media{aspect-ratio:1/1;background:var(--teal-pale);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.offer-card .offer-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.offer-card .offer-media.lit{aspect-ratio:auto;background:#111;padding:0;}
+.offer-card .offer-media.lit .lit-swap{border-radius:0;aspect-ratio:1/1;}
+.offer-card .offer-media.lit .lit-swap img{object-position:50% 30%;}
+.offer-card .offer-file{font-family:'Poppins',sans-serif;text-align:center;color:var(--teal-dark);}
+.offer-card .offer-file b{display:block;font-size:2.6rem;letter-spacing:.04em;}
+.offer-card .offer-file span{display:block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-top:4px;}
+.offer-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1;}
+.offer-body h3{margin:0 0 8px;}
+.offer-body p{margin:0 0 18px;flex:1;}
+.offer-body .btn{align-self:flex-start;padding:10px 20px;font-size:.88rem;}
+@media(max-width:900px){.offer-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto;}}
+
+/* ---- Lithophane page: lit/unlit gallery ---- */
+.lit-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:26px;justify-content:center;}
+.lit-gallery figure{margin:0;}
+.lit-gallery figcaption{margin-top:10px;font-size:.88rem;text-align:center;}
+@media(max-width:560px){.lit-gallery{grid-template-columns:minmax(0,320px);}}

@@ -3,9 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custom Lithophanes — Your Photo, Printed in Light | Stuff for Sailors, Seattle</title>
-<meta name="description" content="Custom lithophanes from your own photos — lighted 4×6 frames and keychains, in black &amp; white or full color. 3D-printed in Seattle by Stuff for Sailors.">
+<title>Photo Lithophane Frames &amp; Gift Sets | Stuff for Sailors</title>
+<meta name="description" content="Custom photo lithophanes in powered frames: monochrome or full-color 4x6 panels, single frames, and gift sets with a storage box. Every frame includes its LED, USB cable, and plug.">
 <link rel="stylesheet" href="styles.css">
+<style>
+  .lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .lp-steps .num{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.8rem;color:var(--teal);margin-bottom:6px;}
+  .lp-steps h4{font-size:1rem;margin-bottom:.3em;} .lp-steps p{font-size:.9rem;color:var(--steel);margin:0;}
+  .lp-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .lp-two h3{font-size:1.05rem;margin-bottom:.4em;} .lp-two p{font-size:.92rem;color:var(--steel);margin:0;}
+
+  .ord-group{font-family:'Poppins',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--teal-dark);margin:22px 0 4px;}
+  .ord-head,.ord-row{display:grid;grid-template-columns:1fr 90px 84px 96px;gap:12px;align-items:center;}
+  .ord-head{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--steel);padding:6px 0;border-bottom:1px solid var(--line);}
+  .ord-row{padding:13px 0;border-bottom:1px solid var(--line);}
+  .ord-row .nm strong{display:block;font-size:.95rem;} .ord-row .nm span{display:block;font-size:.82rem;color:var(--steel);margin-top:2px;}
+  .ord-row .nm select{margin-top:8px;font-size:.85rem;padding:7px 9px;}
+  .ord-row .pr,.ord-row .lt{font-variant-numeric:tabular-nums;font-weight:600;font-size:.95rem;}
+  .ord-row .lt{text-align:right;} .ord-head span:last-child{text-align:right;}
+  .ord-row input[type=number]{padding:8px 9px;font-size:.95rem;text-align:center;}
+  .tot-box{background:var(--ink);color:#fff;border-radius:14px;padding:22px 24px;margin:22px 0 8px;}
+  .tot-box .r{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;padding:4px 0;}
+  .tot-box .big{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.7rem;}
+  .tot-box .dep{color:var(--teal);font-weight:700;}
+  .tot-box .sm{font-size:.8rem;color:#a9b8ba;margin-top:8px;}
+  .style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .style-tile{position:relative;cursor:pointer;}
+  .style-tile input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0;}
+  .style-tile .face{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden;transition:border-color .15s,background .15s;}
+  .style-tile .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;
+    background:repeating-linear-gradient(45deg,#f1f5f6,#f1f5f6 10px,#e8eef0 10px,#e8eef0 20px);color:var(--steel);font-size:.78rem;}
+  .style-tile .lab{padding:9px 12px;font-family:'Poppins',sans-serif;font-weight:600;font-size:.88rem;}
+  .style-tile input:checked + .face{border-color:var(--teal-dark);background:var(--teal-pale);}
+  .style-tile input:focus-visible + .face{outline:2px solid var(--teal-dark);outline-offset:2px;}
+  .tick-row{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;margin:10px 0 4px;}
+  .tick-row input{margin-top:4px;accent-color:var(--teal-dark);flex:0 0 auto;width:auto;}
+  @media(max-width:860px){.lp-steps,.lp-two{grid-template-columns:1fr;}.style-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:620px){
+    .ord-head{display:none;}
+    .ord-row{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"nm nm nm" "pr qt lt";gap:10px;}
+    .ord-row .nm{grid-area:nm;} .ord-row .pr{grid-area:pr;} .ord-row .qt{grid-area:qt;} .ord-row .lt{grid-area:lt;}
+  }
+</style>
 </head>
 <body>
 
@@ -19,7 +59,6 @@
     <nav class="nav-links">
       <a href="index.html">Home</a>
       <a href="catalog.html">Catalog</a>
-      <a href="lithophanes.html" class="active">Lithophanes</a>
       <a href="about.html">About</a>
       <a href="order.html">Custom Order</a>
       <a href="contact.html">Contact</a>
@@ -29,238 +68,182 @@
   </div>
 </header>
 
-<!-- ============ INTRO + VIDEO ============ -->
-<section class="litho-band">
-  <div class="container litho-feature">
-    <figure class="litho-video">
-      <video autoplay muted loop playsinline preload="metadata" poster="litho-cmyk-poster.jpg">
-        <source src="litho-cmyk-print.mp4" type="video/mp4">
-      </video>
-      <figcaption>A full-color (CMYK) lithophane being printed, layer by layer.</figcaption>
-    </figure>
-    <div>
-      <span class="eyebrow">Lithophanes · Photos, printed in light</span>
-      <h1 style="color:#fff;font-size:clamp(2.1rem,4vw,3.2rem);">Your photo is hidden in the print, until the light comes on.</h1>
-      <p class="lede">A lithophane is a thin 3D-printed panel whose thickness changes with the shading of a photo. In daylight it looks like a white relief carving. Light it from behind and the picture appears.</p>
-      <p class="lede"><strong style="color:#fff;">Custom work is our specialty.</strong> Everything on this page is an example. Send us your own photo (family, pets, your boat, a favorite anchorage) and we'll print it in black &amp; white or full color.</p>
-      <div class="hero-actions">
-        <a href="#order" class="btn btn-teal">Order a Custom Lithophane</a>
-        <a href="#examples" class="btn btn-ghost" style="color:#fff;border-color:#fff;">See Examples</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PRICING ============ -->
-<section class="section">
+<section class="hero" style="padding:56px 0 30px;">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Pricing</span>
-      <h2>Two sizes. Black &amp; white or full color.</h2>
-      <p class="lede">Prices are per piece, before sales tax. Shipping is quoted separately, or pick up in Seattle.</p>
-    </div>
-    <div class="litho-prices">
-      <div class="litho-price">
-        <h3>Lithophane keychain</h3>
-        <p>About 1.5 inches square, in a protective frame with a metal key ring. Hold it up to any light.</p>
-        <div class="price-row"><span>Black &amp; white</span><strong>$25</strong></div>
-        <div class="price-row"><span>Color (CMYK)</span><strong>$30</strong></div>
-      </div>
-      <div class="litho-price">
-        <h3>4×6 lighted frame</h3>
-        <p>A framed 4×6 lithophane with built-in lighting. USB cable and plug included.</p>
-        <div class="price-row"><span>Black &amp; white</span><strong>$60</strong></div>
-        <div class="price-row"><span>Color (CMYK)</span><strong>$80</strong></div>
-      </div>
-    </div>
+    <span class="eyebrow">Lithophanes</span>
+    <h1 style="font-size:clamp(2rem,3.6vw,2.8rem);">Your photo, in light.</h1>
+    <p class="lede">A lithophane is a thin 3D-printed panel that turns a photo into light and shadow when it's lit from behind.
+    Each panel is 4" × 6" and sits in a powered frame, and every frame comes with its own LED, USB cable, and plug.</p>
   </div>
 </section>
 
-<!-- ============ EXAMPLES ============ -->
-<section class="litho-band" id="examples">
+<section class="section" style="padding:10px 0 34px;">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Examples</span>
-      <h2>Lights off. Lights on.</h2>
-      <p class="lede">Each piece is shown both ways so you can see the effect. Hover, or tap a picture, to switch the light.</p>
-    </div>
-    <h3 style="color:#fff;font-size:1.15rem;margin-bottom:18px;">4×6 lighted frames</h3>
-    <div class="litho-grid">
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Mushroom — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="mushroom-off.jpg" alt="Mushroom lithophane in a rainbow frame, lights off" loading="lazy">
-          <img class="litho-on" src="mushroom-on.jpg" alt="Mushroom lithophane in a rainbow frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Mushroom</strong><span>Color (CMYK)</span></figcaption>
+    <div class="lit-gallery">
+      <figure>
+        <button type="button" class="lit-swap" aria-label="Dog lithophane. Tap to light it from behind.">
+          <img src="images/litho-dog-unlit.jpg" alt="A dog lithophane, unlit">
+          <img class="lit" src="images/litho-dog-lit.jpg" alt="The same dog lithophane lit from behind">
+          <span class="lit-tag"></span>
+        </button>
+        <figcaption><strong>Monochrome.</strong> Hover or tap to light it.</figcaption>
       </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Jellyfish — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="jellyfish-off.jpg" alt="Jellyfish lithophane in a rainbow frame, lights off" loading="lazy">
-          <img class="litho-on" src="jellyfish-on.jpg" alt="Jellyfish lithophane in a rainbow frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Jellyfish</strong><span>Color (CMYK)</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Sunflower — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="sunflower-off.jpg" alt="Sunflower lithophane in a rainbow frame, lights off" loading="lazy">
-          <img class="litho-on" src="sunflower-on.jpg" alt="Sunflower lithophane in a rainbow frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Sunflower</strong><span>Color (CMYK)</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Old salt — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="old-salt-off.jpg" alt="Bearded sailor lithophane in a purple frame, lights off" loading="lazy">
-          <img class="litho-on" src="old-salt-on.jpg" alt="Bearded sailor lithophane in a purple frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Old salt</strong><span>Color (CMYK)</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Pet portrait — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="dog-off.jpg" alt="Dog portrait lithophane in a purple frame, lights off" loading="lazy">
-          <img class="litho-on" src="dog-on.jpg" alt="Dog portrait lithophane in a purple frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Pet portrait</strong><span>Black &amp; white</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Portrait — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="captain-off.jpg" alt="Portrait of a man in a cap, lithophane in a purple frame, lights off" loading="lazy">
-          <img class="litho-on" src="captain-on.jpg" alt="Portrait of a man in a cap, lithophane in a purple frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Portrait</strong><span>Black &amp; white</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Sailboat profile — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="sailboat-off.jpg" alt="Sailboat profile lithophane in a wood-tone frame, lights off" loading="lazy">
-          <img class="litho-on" src="sailboat-on.jpg" alt="Sailboat profile lithophane in a wood-tone frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Sailboat profile</strong><span>Black &amp; white</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Under sail, with a quote — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="adventure-off.jpg" alt="Sailboats under sail with a quote, lithophane in a green frame, lights off" loading="lazy">
-          <img class="litho-on" src="adventure-on.jpg" alt="Sailboats under sail with a quote, lithophane in a green frame, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Under sail, with a quote</strong><span>Black &amp; white</span></figcaption>
-      </figure>
-    </div>
-    <h3 style="color:#fff;font-size:1.15rem;margin:48px 0 18px;">Keychains</h3>
-    <div class="litho-grid three">
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Sailboat keychain — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="kc-sailboat-off.jpg" alt="Sailboat lithophane keychain, lights off" loading="lazy">
-          <img class="litho-on" src="kc-sailboat-on.jpg" alt="Sailboat lithophane keychain, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Sailboat keychain</strong><span>Black &amp; white</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Portrait keychain — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="kc-captain-off.jpg" alt="Portrait lithophane keychain, lights off" loading="lazy">
-          <img class="litho-on" src="kc-captain-on.jpg" alt="Portrait lithophane keychain, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Portrait keychain</strong><span>Black &amp; white</span></figcaption>
-      </figure>
-      <figure class="litho-card" tabindex="0" role="button" aria-pressed="false" aria-label="Pet keychain — tap to switch the light on or off">
-        <div class="litho-stage">
-          <img class="litho-off" src="kc-dog-off.jpg" alt="Dog lithophane keychain, lights off" loading="lazy">
-          <img class="litho-on" src="kc-dog-on.jpg" alt="Dog lithophane keychain, lit from behind" loading="lazy">
-          <span class="litho-state"></span>
-        </div>
-        <figcaption><strong>Pet keychain</strong><span>Color (CMYK)</span></figcaption>
+      <figure>
+        <button type="button" class="lit-swap" aria-label="Fisherman lithophane. Tap to light it from behind.">
+          <img src="images/litho-fisher-unlit.jpg" alt="A fisherman lithophane, unlit">
+          <img class="lit" src="images/litho-fisher-lit.jpg" alt="The same fisherman lithophane lit from behind in full color">
+          <span class="lit-tag"></span>
+        </button>
+        <figcaption><strong>Full color.</strong> Hover or tap to light it.</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ ORDER FORM ============ -->
-<section class="section alt" id="order">
-  <div class="container" style="max-width:820px;">
-    <div class="section-head">
-      <span class="eyebrow">Custom Lithophane Order</span>
-      <h2>Send us your photo.</h2>
-      <p class="lede">Fill this out and we'll confirm your order, a proof, and the total before anything is printed.</p>
+<section class="section" style="padding:10px 0 44px;">
+  <div class="container">
+    <div class="lp-steps">
+      <div><div class="num">1</div><h4>Build your order</h4><p>Pick a frame set, a gift set, or individual pieces, then choose your frame style and color.</p></div>
+      <div><div class="num">2</div><h4>Send your photos</h4><p>Submit the order, then email the photos. A 50% deposit starts the job.</p></div>
+      <div><div class="num">3</div><h4>We print and ship</h4><p>Each panel is printed to order and shipped with its frame.</p></div>
     </div>
-    <div class="form-card">
-      <form data-form-name="Custom Lithophane" action="https://formspree.io/f/xqpkajzg" method="POST">
-        <input type="hidden" name="_subject" value="Custom lithophane request — stuffforsailors.com">
-        <input type="hidden" name="form" value="Custom Lithophane">
+  </div>
+</section>
 
-        <fieldset>
-          <legend>Your details</legend>
-          <div class="form-row">
-            <div class="field"><label for="lf-name">Name</label><input id="lf-name" type="text" name="name" required></div>
-            <div class="field"><label for="lf-email">Email</label><input id="lf-email" type="email" name="email" required></div>
-          </div>
-          <div class="form-row">
-            <div class="field"><label for="lf-phone">Phone (optional)</label><input id="lf-phone" type="tel" name="phone"></div>
-            <div class="field"><label for="lf-delivery">Pickup or ship?</label>
-              <select id="lf-delivery" name="delivery">
-                <option>Pickup in Seattle</option>
-                <option>Ship it to me</option>
-                <option>Not sure yet</option>
-              </select></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>What would you like?</legend>
-          <div class="form-row">
-            <div class="field"><label for="lf-product">Product</label>
-              <select id="lf-product" name="product" required>
-                <option value="">Choose one</option>
-                <option>Keychain ($25 B&amp;W / $30 color)</option>
-                <option>4×6 lighted frame ($60 B&amp;W / $80 color)</option>
-                <option>Both, or something else (tell us below)</option>
-              </select></div>
-            <div class="field"><label for="lf-qty">Quantity</label><input id="lf-qty" type="number" name="quantity" min="1" value="1"></div>
-          </div>
-          <div class="field" style="margin-bottom:18px;"><label>Color</label>
-            <div class="check-row">
-              <label class="check-pill"><input type="radio" name="color" value="Black &amp; white" required> Black &amp; white</label>
-              <label class="check-pill"><input type="radio" name="color" value="Color (CMYK)"> Full color (CMYK)</label>
-              <label class="check-pill"><input type="radio" name="color" value="Not sure"> Not sure, advise me</label>
-            </div>
-          </div>
-          <div class="form-row single">
-            <div class="field"><label for="lf-frame">Frame color &amp; finish (optional)</label>
-              <input id="lf-frame" type="text" name="frame_color" placeholder="e.g. purple sparkle, or swatch codes like A-4 / D-3">
-              <p class="form-note">In the shop? Use the codes from the swatch board.</p></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Your photo</legend>
-          <div class="form-row single">
-            <div class="field"><label for="lf-link">Link to your photo (optional)</label>
-              <input id="lf-link" type="url" name="photo_link" placeholder="Google Photos, iCloud, or Dropbox share link">
-              <p class="form-note">No link? No problem. After you submit, email or text the original photo to
-              <a href="mailto:sailoratlarge@stuffforsailors.com?subject=Lithophane%20photo">sailoratlarge@stuffforsailors.com</a> or 425-677-4829.
-              Full-resolution photos with good light and a clear subject print best.</p></div>
-          </div>
-          <div class="form-row single">
-            <div class="field"><label for="lf-notes">Anything we should know?</label>
-              <textarea id="lf-notes" name="notes" rows="4" placeholder="Cropping, text you'd like added, a deadline, a gift date…"></textarea></div>
-          </div>
-          <label class="check-pill" style="border-radius:10px;align-items:flex-start;">
-            <input type="checkbox" name="photo_rights" value="Yes" required style="margin-top:4px;">
-            I took this photo or have permission to use it.
-          </label>
-        </fieldset>
-
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send My Lithophane Request</button>
-        <p class="form-status"></p>
-      </form>
+<section class="section alt" style="padding:46px 0;">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:22px;">
+      <span class="eyebrow">Two Kinds of Panel</span>
+      <h2 style="font-size:1.5rem;">Monochrome or full color.</h2>
     </div>
-    <p class="makerworld-credit">Powered by <a href="https://makerworld.com/makerlab/makeMyLithophane" target="_blank" rel="noopener">MakerWorld – Make My Lithophane</a>.</p>
+    <div class="lp-two">
+      <div class="panel"><h3>Monochrome</h3><p>One color. Your photo appears as light and shadow, the classic lithophane look. The most affordable way to get a panel.</p></div>
+      <div class="panel"><h3>Full color</h3><p>Layered color filaments (CMYK) show your photo in color when it's lit. It takes more material and print time, so it costs more.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="order" style="padding:58px 0 70px;border-bottom:none;">
+  <div class="container" style="max-width:860px;">
+    <span class="eyebrow">Order</span>
+    <h2>Build your order.</h2>
+    <p class="lede" style="font-size:1rem;">Set a quantity next to anything you'd like. The total updates as you go.</p>
+
+    <form class="form-card" id="lithoForm" data-form-name="Lithophane Order" action="https://formspree.io/f/xbgovreo" method="POST">
+      <input type="hidden" name="_subject" value="New order: Lithophane">
+      <input type="hidden" name="form_type" value="Lithophane Order">
+      <input type="hidden" name="order_summary" id="orderSummary">
+      <input type="hidden" name="order_total" id="orderTotalField">
+      <input type="hidden" name="deposit_due" id="depositField">
+
+      <fieldset>
+        <legend>What would you like?</legend>
+
+        <div class="ord-head"><span>Item</span><span>Price</span><span>Qty</span><span>Total</span></div>
+
+        <div class="ord-group">Frame + one panel</div>
+        <div class="ord-row" data-key="frame_mono">
+          <div class="nm"><strong>Frame + monochrome panel</strong><span>Powered frame with LED, USB cable and plug, plus one monochrome panel</span></div>
+          <div class="pr"></div><div class="qt"><input type="number" name="qty_frame_mono" min="0" max="20" value="0"></div><div class="lt"></div>
+        </div>
+        <div class="ord-row" data-key="frame_cmyk">
+          <div class="nm"><strong>Frame + full-color panel</strong><span>Powered frame with LED, USB cable and plug, plus one full-color panel</span></div>
+          <div class="pr"></div><div class="qt"><input type="number" name="qty_frame_color" min="0" max="20" value="0"></div><div class="lt"></div>
+        </div>
+
+        <div class="ord-group">Gift set</div>
+        <div class="ord-row" data-key="gift">
+          <div class="nm"><strong>Gift set: storage box + frame + 6 panels</strong><span>A powered frame, six panels, and a custom storage box. Choose how many panels are full color.</span>
+            <select name="gift_mix" id="giftMix" aria-label="Panel mix for the gift set"></select></div>
+          <div class="pr"></div><div class="qt"><input type="number" name="qty_gift_set" min="0" max="20" value="0"></div><div class="lt"></div>
+        </div>
+
+        <div class="ord-group">Individual pieces</div>
+        <div class="ord-row" data-key="panel_mono">
+          <div class="nm"><strong>Extra monochrome panel</strong><span>4" × 6", for a frame you already have</span></div>
+          <div class="pr"></div><div class="qt"><input type="number" name="qty_panel_mono" min="0" max="50" value="0"></div><div class="lt"></div>
+        </div>
+        <div class="ord-row" data-key="panel_cmyk">
+          <div class="nm"><strong>Extra full-color panel</strong><span>4" × 6", for a frame you already have</span></div>
+          <div class="pr"></div><div class="qt"><input type="number" name="qty_panel_color" min="0" max="50" value="0"></div><div class="lt"></div>
+        </div>
+        <div class="ord-row" data-key="frame">
+          <div class="nm"><strong>Powered frame only</strong><span>LED, USB cable and plug included, no panel</span></div>
+          <div class="pr"></div><div class="qt"><input type="number" name="qty_frame_only" min="0" max="20" value="0"></div><div class="lt"></div>
+        </div>
+        <div class="ord-row" data-key="box">
+          <div class="nm"><strong>Storage box only</strong><span>Printed box</span></div>
+          <div class="pr"></div><div class="qt"><input type="number" name="qty_box_only" min="0" max="20" value="0"></div><div class="lt"></div>
+        </div>
+
+        <div class="tot-box" aria-live="polite">
+          <div class="r"><span>Total before shipping</span><span class="big" id="totalOut">$0.00</span></div>
+          <div class="r"><span>50% deposit to start</span><span class="dep" id="depositOut">$0.00</span></div>
+          <div class="sm" id="photoLine">Add an item to get started.</div>
+          <div class="sm">Shipping isn't included and is quoted separately.</div>
+        </div>
+      </fieldset>
+
+      <fieldset id="frameFieldset" style="display:none;">
+        <legend>Frame</legend>
+        <div class="field" style="margin-bottom:16px;">
+          <label>Frame style</label>
+          <div class="style-grid" id="styleGrid"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Frame color</label><input type="text" name="frame_color" placeholder="e.g. black, or a color from the display"></div>
+          <div class="field"><label>Finish (optional)</label><input type="text" name="frame_finish"></div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label>Swatch code from our display (optional)</label><input type="text" name="swatch_code" placeholder="If you've seen our display, enter the code"></div>
+        </div>
+        <p class="form-note">If you're ordering more than one frame and want them in different colors or styles, say so in the notes below.</p>
+      </fieldset>
+
+      <fieldset id="panelFieldset" style="display:none;">
+        <legend>Your Photos</legend>
+        <div class="form-row">
+          <div class="field"><label>Panel orientation</label>
+            <select name="orientation"><option value="">Select…</option><option>Portrait (tall)</option><option>Landscape (wide)</option><option>Not sure, go by my photos</option></select>
+          </div>
+          <div class="field"><label>Photos for this order</label><input type="text" id="photoCountField" name="photos_needed" readonly style="background:#eef2f3;"></div>
+        </div>
+        <div class="callout" style="margin:6px 0 4px;">
+          <p style="margin:0 0 .6em;"><strong>After you submit, email your photos</strong> to sailoratlarge@stuffforsailors.com (or send a link to a shared folder) and put your name in the subject line. If some panels are monochrome and some are full color, tell us which photo goes in which.</p>
+          <p style="margin:0;">We don't send a digital preview, so choose clear, well-lit photos with good contrast. Close-ups of faces and simple backgrounds work best. If a photo won't print well, we'll tell you before we start.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your Information</legend>
+        <div class="form-row">
+          <div class="field"><label>Name</label><input type="text" name="name" required></div>
+          <div class="field"><label>Email</label><input type="email" name="email" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Phone (optional)</label><input type="tel" name="phone"></div>
+          <div class="field"><label>Shipping ZIP code (for the shipping quote)</label><input type="text" name="zip" inputmode="numeric"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Needed by (optional)</label><input type="date" name="needed_by"></div>
+          <div class="field"></div>
+        </div>
+        <p class="form-note">Each panel is printed to order, so allow some time. If your date doesn't work, we'll tell you.</p>
+        <div class="form-row single"><div class="field"><label>Anything else we should know?</label><textarea name="notes"></textarea></div></div>
+        <label class="tick-row">
+          <input type="checkbox" name="photo_rights" value="yes" required>
+          <span>I own these photos or have permission to use them.</span>
+        </label>
+      </fieldset>
+
+      <div class="callout" style="margin:18px 0 6px;">
+        <p style="margin:0 0 .5em;"><strong>100% satisfaction.</strong> If you're not happy with the print quality of an approved design, we'll reprint it.</p>
+        <p style="margin:0;">If something needs to be redesigned after approval, we'll reduce the design fee by 25%.</p>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">Place Order Request</button>
+      <p class="form-status" id="status-litho"></p>
+    </form>
   </div>
 </section>
 
@@ -278,10 +261,10 @@
       <div>
         <h4>Explore</h4>
         <a href="catalog.html">Catalog</a>
-        <a href="lithophanes.html">Lithophanes</a>
         <a href="about.html">About</a>
         <a href="order.html">Custom Order</a>
         <a href="print-your-file.html">Print Your File</a>
+        <a href="lithophanes.html">Lithophanes</a>
       </div>
       <div>
         <h4>Order Forms</h4>
@@ -310,37 +293,105 @@
 </footer>
 
 <script>
-// Tap or press Enter/Space on an example to switch its light on or off
-document.querySelectorAll('.litho-card').forEach(card => {
-  const flip = () => {
-    const lit = card.classList.toggle('is-lit');
-    card.setAttribute('aria-pressed', lit);
-  };
-  card.addEventListener('click', flip);
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+// ---- Prices, in cents. Source: the "Pricing" tab of Lithophane_Kit_Pricing ("Price used" column). ----
+const PRICES = {
+  frame_mono: 7999,      // frame + monochrome panel
+  frame_cmyk: 13199,     // frame + full-color panel
+  panel_mono: 3399,
+  panel_cmyk: 8499,
+  frame:      4799,
+  box:        2499
+};
+// Gift set: box + frame + 6 panels, by number of full-color panels (0..6)
+const GIFT = [
+  {color:0, label:'6 monochrome',                cents:25499},
+  {color:1, label:'5 monochrome + 1 full color', cents:30999},
+  {color:2, label:'4 monochrome + 2 full color', cents:35999},
+  {color:3, label:'3 monochrome + 3 full color', cents:41499},
+  {color:4, label:'2 monochrome + 4 full color', cents:46999},
+  {color:5, label:'1 monochrome + 5 full color', cents:51999},
+  {color:6, label:'6 full color',                cents:57499}
+];
+// Frame styles. Replace the labels (and add a photo) once the names are final.
+const STYLES = ['Style 1','Style 2','Style 3','Style 4','Style 5','Style 6'];
+
+const $ = s => document.querySelector(s);
+const money = c => '$' + (c/100).toFixed(2);
+const form = $('#lithoForm');
+const rows = [...document.querySelectorAll('.ord-row')];
+const qtyOf = row => Math.max(0, parseInt(row.querySelector('input[type=number]').value, 10) || 0);
+
+// build the gift mix menu and style tiles
+const mix = $('#giftMix');
+GIFT.forEach((g,i) => { const o=document.createElement('option'); o.value=i; o.textContent=g.label+' \u2014 '+money(g.cents); mix.appendChild(o); });
+const grid = $('#styleGrid');
+STYLES.forEach((s,i) => {
+  grid.insertAdjacentHTML('beforeend',
+    '<label class="style-tile"><input type="radio" name="frame_style" value="'+s+'"><div class="face">'+
+    '<div class="ph">Photo coming soon</div><div class="lab">'+s+'</div></div></label>');
 });
 
-document.querySelectorAll('form[data-form-name]').forEach(form => {
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const statusEl = form.querySelector('.form-status');
-    const btn = form.querySelector('button[type=submit]');
-    const label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending…';
-    try {
-      const resp = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-      if (resp.ok) {
-        statusEl.innerHTML = "Thanks! We've got your request. If you haven't sent your photo yet, email it to <a href='mailto:sailoratlarge@stuffforsailors.com?subject=Lithophane%20photo'>sailoratlarge@stuffforsailors.com</a> or text it to 425-677-4829.";
-        statusEl.className = 'form-status show ok';
-        form.reset();
-      } else { throw new Error(); }
-    } catch (err) {
-      statusEl.textContent = "Something went wrong. Please email sailoratlarge@stuffforsailors.com directly.";
-      statusEl.className = 'form-status show err';
-    } finally { btn.disabled = false; btn.textContent = label; }
+function unitPrice(key){ return key==='gift' ? GIFT[mix.value].cents : PRICES[key]; }
+
+function update(){
+  let total = 0, panels = 0, frames = 0;
+  rows.forEach(r => {
+    const key = r.dataset.key, q = qtyOf(r), p = unitPrice(key);
+    r.querySelector('.pr').textContent = money(p);
+    r.querySelector('.lt').textContent = q ? money(p*q) : '\u2014';
+    total += p*q;
+    if (key==='frame_mono' || key==='frame_cmyk') { panels += q; frames += q; }
+    if (key==='gift')       { panels += 6*q; frames += q; }
+    if (key==='panel_mono' || key==='panel_cmyk') { panels += q; }
+    if (key==='frame')      { frames += q; }
   });
+  const deposit = Math.round(total/2);
+  $('#totalOut').textContent = money(total);
+  $('#depositOut').textContent = money(deposit);
+  $('#photoLine').textContent = panels
+    ? 'You\u2019ll need to send ' + panels + (panels===1?' photo':' photos') + ' for this order.'
+    : (total ? 'No photos needed for this order.' : 'Add an item to get started.');
+  $('#frameFieldset').style.display = frames ? '' : 'none';
+  $('#panelFieldset').style.display = panels ? '' : 'none';
+  $('#photoCountField').value = panels ? String(panels) : '';
+
+  const lines = rows.filter(r => qtyOf(r)).map(r => {
+    const key=r.dataset.key, q=qtyOf(r), p=unitPrice(key);
+    let nm = r.querySelector('.nm strong').textContent;
+    if (key==='gift') nm += ' (' + GIFT[mix.value].label + ')';
+    return q + ' \u00d7 ' + nm + ' @ ' + money(p) + ' = ' + money(p*q);
+  });
+  $('#orderSummary').value = lines.join('\n');
+  $('#orderTotalField').value = money(total);
+  $('#depositField').value = money(deposit);
+  return {total, panels, frames};
+}
+form.addEventListener('input', update);
+form.addEventListener('change', update);
+update();
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const st = $('#status-litho'), btn = form.querySelector('button[type=submit]');
+  const t = update();
+  const fail = msg => { st.textContent = msg; st.className = 'form-status show err'; };
+  if (!t.total) return fail('Please add at least one item to your order.');
+  if (t.frames && !form.querySelector('input[name=frame_style]:checked')) return fail('Please choose a frame style.');
+  btn.disabled = true; btn.textContent = 'Sending\u2026';
+  try {
+    const resp = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}});
+    if (!resp.ok) throw new Error('Submit failed');
+    st.textContent = 'Thanks \u2014 your order request is in. Now email your photos to sailoratlarge@stuffforsailors.com and we\u2019ll follow up about the deposit.';
+    st.className = 'form-status show ok';
+    form.reset(); update();
+  } catch (err) {
+    fail('Something went wrong sending this. Please email sailoratlarge@stuffforsailors.com directly, or try again.');
+  } finally { btn.disabled = false; btn.textContent = 'Place Order Request'; }
 });
 </script>
 
+<script>
+document.querySelectorAll('.lit-swap').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');});});
+</script>
 </body>
 </html>
