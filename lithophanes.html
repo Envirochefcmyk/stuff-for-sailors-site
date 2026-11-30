@@ -46,6 +46,25 @@
     .ord-row .nm{grid-area:nm;} .ord-row .pr{grid-area:pr;} .ord-row .qt{grid-area:qt;} .ord-row .lt{grid-area:lt;}
   }
 </style>
+<style>
+/* Lit / unlit thumbnail pairs (self-contained) */
+.lpair{display:flex;gap:14px;justify-content:center;align-items:flex-start;}
+.lpair figure{margin:0;width:150px;text-align:center;}
+.lpair .thumb{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#111;border:0;padding:0;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+.lpair .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.lpair .hov{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.lpair .hov .glow{opacity:0;transition:opacity .45s ease;}
+.lpair .hov:hover .glow,.lpair .hov:focus-visible .glow,.lpair .hov.on .glow{opacity:1;}
+.lpair figcaption{margin-top:8px;font:600 .72rem/1.2 'Poppins',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#4a5a5e;}
+.lpair figcaption small{display:block;text-transform:none;letter-spacing:0;font:500 .78rem/1.3 'Inter',sans-serif;color:#6b7b7f;margin-top:2px;}
+.lgallery{display:flex;flex-wrap:wrap;gap:34px 46px;justify-content:center;}
+.lgallery .lcap{text-align:center;margin:12px 0 0;font-size:.9rem;}
+.lgallery .lwrap{display:flex;flex-direction:column;align-items:center;}
+.lpbox{display:flex;align-items:center;justify-content:center;background:var(--teal-pale);aspect-ratio:1/1;overflow:hidden;padding:16px;}
+.lpbox .lpair{gap:12px;}
+.lpbox .lpair figure{width:42%;}
+@media(max-width:420px){.lpair figure{width:136px;}.lpair{gap:10px;}}
+</style>
 </head>
 <body>
 
@@ -79,23 +98,39 @@
 
 <section class="section" style="padding:10px 0 34px;">
   <div class="container">
-    <div class="lit-gallery">
-      <figure>
-        <button type="button" class="lit-swap" aria-label="Dog lithophane. Tap to light it from behind.">
-          <img src="images/litho-dog-unlit.jpg" alt="A dog lithophane, unlit">
-          <img class="lit" src="images/litho-dog-lit.jpg" alt="The same dog lithophane lit from behind">
-          <span class="lit-tag"></span>
-        </button>
-        <figcaption><strong>Monochrome.</strong> Hover or tap to light it.</figcaption>
-      </figure>
-      <figure>
-        <button type="button" class="lit-swap" aria-label="Fisherman lithophane. Tap to light it from behind.">
-          <img src="images/litho-fisher-unlit.jpg" alt="A fisherman lithophane, unlit">
-          <img class="lit" src="images/litho-fisher-lit.jpg" alt="The same fisherman lithophane lit from behind in full color">
-          <span class="lit-tag"></span>
-        </button>
-        <figcaption><strong>Full color.</strong> Hover or tap to light it.</figcaption>
-      </figure>
+    <div class="lgallery">
+      <div class="lwrap">
+      <div class="lpair">
+        <figure>
+          <button type="button" class="thumb hov" aria-label="Dog lithophane, unlit. Hover or tap to light it.">
+            <img src="images/litho-dog-unlit.jpg" alt="Dog lithophane, unlit">
+            <img class="glow" src="images/litho-dog-lit.jpg" alt="The same lithophane lit from behind">
+          </button>
+          <figcaption>Unlit<small>Hover or tap</small></figcaption>
+        </figure>
+        <figure>
+          <span class="thumb"><img src="images/litho-dog-lit.jpg" alt="Dog lithophane, lit from behind"></span>
+          <figcaption>Lit</figcaption>
+        </figure>
+      </div>
+        <p class="lcap"><strong>Monochrome</strong></p>
+      </div>
+      <div class="lwrap">
+      <div class="lpair">
+        <figure>
+          <button type="button" class="thumb hov" aria-label="Fisherman lithophane, unlit. Hover or tap to light it.">
+            <img src="images/litho-fisher-unlit.jpg" alt="Fisherman lithophane, unlit">
+            <img class="glow" src="images/litho-fisher-lit.jpg" alt="The same lithophane lit from behind">
+          </button>
+          <figcaption>Unlit<small>Hover or tap</small></figcaption>
+        </figure>
+        <figure>
+          <span class="thumb"><img src="images/litho-fisher-lit.jpg" alt="Fisherman lithophane, lit from behind"></span>
+          <figcaption>Lit</figcaption>
+        </figure>
+      </div>
+        <p class="lcap"><strong>Full color</strong></p>
+      </div>
     </div>
   </div>
 </section>
@@ -293,25 +328,21 @@
 </footer>
 
 <script>
-// ---- Prices, in cents. Source: the "Pricing" tab of Lithophane_Kit_Pricing ("Price used" column). ----
+// ---- Prices, in cents. ----
 const PRICES = {
-  frame_mono: 7999,      // frame + monochrome panel
-  frame_cmyk: 13199,     // frame + full-color panel
-  panel_mono: 3399,
-  panel_cmyk: 8499,
-  frame:      4799,
-  box:        2499
+  frame_mono: 6000,      // frame + monochrome panel
+  frame_cmyk: 8000,      // frame + full-color panel
+  panel_mono: 3000,      // extra monochrome panel
+  panel_cmyk: 4500,      // extra full-color panel
+  frame:      3500,      // powered frame only
+  box:        2499       // storage box
 };
-// Gift set: box + frame + 6 panels, by number of full-color panels (0..6)
-const GIFT = [
-  {color:0, label:'6 monochrome',                cents:25499},
-  {color:1, label:'5 monochrome + 1 full color', cents:30999},
-  {color:2, label:'4 monochrome + 2 full color', cents:35999},
-  {color:3, label:'3 monochrome + 3 full color', cents:41499},
-  {color:4, label:'2 monochrome + 4 full color', cents:46999},
-  {color:5, label:'1 monochrome + 5 full color', cents:51999},
-  {color:6, label:'6 full color',                cents:57499}
-];
+// Gift set: box + frame + 6 panels, priced from the parts, by number of full-color panels (0..6)
+const GIFT = [];
+for (let c = 0; c <= 6; c++) {
+  const label = c===0 ? '6 monochrome' : c===6 ? '6 full color' : (6-c)+' monochrome + '+c+' full color';
+  GIFT.push({color:c, label:label, cents: PRICES.box + PRICES.frame + (6-c)*PRICES.panel_mono + c*PRICES.panel_cmyk});
+}
 // Frame styles. Replace the labels (and add a photo) once the names are final.
 const STYLES = ['Style 1','Style 2','Style 3','Style 4','Style 5','Style 6'];
 
@@ -391,7 +422,7 @@ form.addEventListener('submit', async (e) => {
 </script>
 
 <script>
-document.querySelectorAll('.lit-swap').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');});});
+document.querySelectorAll('.lpair .hov').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');});});
 </script>
 </body>
 </html>
