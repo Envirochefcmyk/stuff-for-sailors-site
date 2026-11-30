@@ -45,7 +45,7 @@
 <style>
 /* Lit / unlit thumbnail pairs (self-contained) */
 .lpair{display:flex;gap:14px;justify-content:center;align-items:flex-start;}
-.lpair figure{margin:0;width:150px;text-align:center;}
+.lpair figure{margin:0;width:170px;text-align:center;}
 .lpair .thumb{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#111;border:0;padding:0;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.18);}
 .lpair .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
 .lpair .hov{cursor:pointer;-webkit-tap-highlight-color:transparent;}
@@ -58,8 +58,8 @@
 .lgallery .lwrap{display:flex;flex-direction:column;align-items:center;}
 .lpbox{display:flex;align-items:center;justify-content:center;background:var(--teal-pale);aspect-ratio:1/1;overflow:hidden;padding:16px;}
 .lpbox .lpair{gap:12px;width:100%;}
-.lpbox .lpair figure{width:42%;}
-@media(max-width:420px){.lpair figure{width:136px;}.lpair{gap:10px;}}
+.lpbox .lpair figure{width:calc(50% - 6px);max-width:210px;}
+@media(max-width:420px){.lpair figure{width:150px;}}
 </style>
 </head>
 <body>
@@ -163,18 +163,21 @@
       <div class="offer-card">
         <div class="offer-media lpbox">
         <div class="lpair">
-        <figure>
-          <button type="button" class="thumb hov" aria-label="Fisherman lithophane, unlit. Hover or tap to light it.">
-            <img src="images/litho-fisher-unlit.jpg" alt="Fisherman lithophane, unlit">
-            <img class="glow" src="images/litho-fisher-lit.jpg" alt="The same lithophane lit from behind">
-          </button>
-          <figcaption>Unlit<small>Hover or tap</small></figcaption>
-        </figure>
-        <figure>
-          <span class="thumb"><img src="images/litho-fisher-lit.jpg" alt="Fisherman lithophane, lit from behind"></span>
-          <figcaption>Lit</figcaption>
-        </figure>
-      </div>
+          <figure>
+            <button type="button" class="thumb hov" aria-label="Sailboat lithophane, unlit. Hover or tap to light it.">
+              <img src="images/litho-sailboat-unlit.jpg" alt="Sailboat lithophane, unlit">
+              <img class="glow" src="images/litho-sailboat-lit.jpg" alt="The same lithophane lit from behind">
+            </button>
+            <figcaption>Hover or tap<small>to light it</small></figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="thumb hov" aria-label="Sunflower lithophane, unlit. Hover or tap to light it.">
+              <img src="images/litho-sunflower-unlit.jpg" alt="Sunflower lithophane, unlit">
+              <img class="glow" src="images/litho-sunflower-lit.jpg" alt="The same lithophane lit from behind">
+            </button>
+            <figcaption>Hover or tap<small>to light it</small></figcaption>
+          </figure>
+        </div>
       </div>
         <div class="offer-body">
           <h3>Gifts &amp; Lithophanes</h3>
